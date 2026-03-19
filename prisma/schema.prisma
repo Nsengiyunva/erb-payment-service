@@ -1,0 +1,25 @@
+// Prisma schema - equivalent of Django's MobilePayment model
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model MobilePayment {
+  id               Int     @id @default(autoincrement())
+  requestId        String? @map("request_id") @db.VarChar(80)
+  status           String  @db.VarChar(50)
+  amount           Int
+  sentFrom         String  @map("sent_from") @db.VarChar(140)
+  msisdn           String  @db.VarChar(50)
+  sourceSystem     String  @map("source_system") @db.VarChar(50)
+  narrative        String  @db.VarChar(280)
+  notes            String? @db.VarChar(140)
+  paymentCallback  String? @map("payment_callback") @db.VarChar(255)
+
+  @@map("mobile_payments")
+}
